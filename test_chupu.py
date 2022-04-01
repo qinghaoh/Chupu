@@ -8,6 +8,7 @@ class TestChupu(unittest.TestCase):
         cls.g = Chupu()
 
     def test_roll(self):
+        # verifies no exception/error happens in 32 ** 3 rolls
         for i in range(0, 32768):
             self.g.roll()
 
