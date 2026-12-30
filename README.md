@@ -20,7 +20,7 @@ node --test test_chupu.mjs
 
 ## Deploying to GitHub Pages
 
-In the repository on GitHub, open **Settings → Pages**, choose **Deploy from a branch**, and select `main` and `/ (root)`. This is needed once; after that every push to `main` updates the site.
+In the repository on GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**. This is needed once; after that every push to `main` runs the tests and, if they pass, updates the site. The workflow is in `.github/workflows/pages.yml`.
 
 ## Historical notes
 
