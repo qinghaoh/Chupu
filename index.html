@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chupu</title>
   <meta name="description" content="Throw the five woods of Chupu (樗蒲), the ancient Chinese dice game.">
-  <meta name="theme-color" content="#16312b">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%236ea38d'/%3E%3Cpath d='M2 11C9 4 23 4 30 11 23 18 9 18 2 11Z' fill='%23f3ecda'/%3E%3Cpath d='M2 22C9 15 23 15 30 22 23 29 9 29 2 22Z' fill='%23171413'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#6a2217">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238c2f1f'/%3E%3Cpath d='M2 11C9 4 23 4 30 11 23 18 9 18 2 11Z' fill='%23f3ecda'/%3E%3Cpath d='M2 22C9 15 23 15 30 22 23 29 9 29 2 22Z' fill='%23171413'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
   <script defer src="chupu.js"></script>
   <script defer src="strings.js"></script>
@@ -45,14 +45,14 @@
         <caption class="sr-only" data-text="caption">The ten casts, their points and their odds</caption>
         <thead>
           <tr>
-            <th scope="col" data-text="castHead">Cast</th>
+            <th scope="col"><span data-text="castHead">Cast</span> <button type="button" class="help" data-help="castHelp">?</button></th>
             <th scope="col" data-text="woodsHead">Woods</th>
             <th scope="col" class="num" data-text="pointsHead">Points</th>
             <th scope="col" class="num" data-text="oddsHead">Odds</th>
           </tr>
         </thead>
-        <tbody id="royal"><tr><th scope="rowgroup" colspan="4" class="group" data-text="royalGroup">Royal casts</th></tr></tbody>
-        <tbody id="common"><tr><th scope="rowgroup" colspan="4" class="group" data-text="commonGroup">Common casts</th></tr></tbody>
+        <tbody id="royal"><tr><th scope="rowgroup" colspan="4" class="group"><span data-text="royalGroup">Royal casts</span> <button type="button" class="help" data-help="royalHelp">?</button></th></tr></tbody>
+        <tbody id="common"><tr><th scope="rowgroup" colspan="4" class="group"><span data-text="commonGroup">Common casts</span> <button type="button" class="help" data-help="commonHelp">?</button></th></tr></tbody>
       </table>
       <p class="note" data-text="note"></p>
     </section>
@@ -61,5 +61,7 @@
   <footer>
     <a href="https://github.com/qinghaoh/Chupu" data-text="source">Source and historical notes on GitHub</a>
   </footer>
+
+  <div id="tip" popover="manual" aria-hidden="true"></div>
 </body>
 </html>
