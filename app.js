@@ -3,6 +3,7 @@
 
   const { CASTS, MARKED, toss, waysOf } = globalThis.Chupu;
   const STRINGS = globalThis.ChupuStrings;
+  const { NOTES, LINES } = globalThis.ChupuHistory;
 
   let language = 'en';
   let text = STRINGS[language];
@@ -279,6 +280,7 @@
       row.classList.toggle('hit', row.dataset.cast === cast.name);
     }
     writeResult();
+    pickLine(cast.name);
     $('announce').textContent = '';
     // Clearing first makes screen readers repeat a cast thrown twice in a row.
     setTimeout(() => { $('announce').textContent = text.announce(cast, rankOf(cast)); }, 50);
@@ -316,6 +318,91 @@
       $(cast.royal ? 'royal' : 'common').append(row);
     }
   }
+
+  // ---- History: a line that changes with each throw, and all the notes below ----
+
+  let line = null;
+
+  // 盧 and 雉 bring up a line about that cast, other casts a general one.
+  function pickLine(castName) {
+    const about = LINES.filter((l) => l.cast === castName);
+    const choices = (about.length ? about : LINES.filter((l) => !l.cast)).filter((l) => l !== line);
+    line = choices[Math.floor(Math.random() * choices.length)];
+    writeLine();
+  }
+
+  function writeLine() {
+    $('line-text').textContent = text.quote(line[language]);
+    $('line-source').textContent = NOTES[line.note][language].source;
+  }
+
+  function writeNotes() {
+    $('notes').replaceChildren(...NOTES.map((note) => {
+      const figure = document.createElement('figure');
+      const quote = document.createElement('blockquote');
+      const source = document.createElement('figcaption');
+      quote.textContent = note[language].text;
+      source.textContent = note[language].source;
+      figure.append(source, quote);
+      return figure;
+    }));
+  }
+
+  $('line-more').addEventListener('click', (e) => {
+    e.preventDefault();
+    $('history').open = true;
+    const note = $('notes').children[line.note];
+    note.tabIndex = -1;
+    note.focus({ preventScroll: true });
+    note.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  });
+
+  // ---- Share: plain links, so no third-party scripts run here ----
+
+  const SHARE_URL = 'https://qinghaoh.github.io/Chupu/';
+  const shareMenu = $('share-menu');
+
+  function writeShareLinks() {
+    const url = encodeURIComponent(SHARE_URL);
+    const message = encodeURIComponent(text.shareText);
+    const title = encodeURIComponent(text.title);
+    const links = {
+      email: `mailto:?subject=${title}&body=${message}%0A%0A${url}`,
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`,
+      x: `https://x.com/intent/post?text=${message}&url=${url}`,
+      whatsapp: `https://wa.me/?text=${message}%20${url}`,
+      line: `https://social-plugins.line.me/lineit/share?url=${url}`,
+      weibo: `https://service.weibo.com/share/share.php?url=${url}&title=${message}`,
+    };
+    for (const link of document.querySelectorAll('[data-share]')) {
+      link.href = links[link.dataset.share];
+      if (link.dataset.share !== 'email') {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+    }
+  }
+
+  shareMenu.addEventListener('toggle', (e) => {
+    if (e.newState === 'closed') $('copy-link').textContent = text.copyLink;
+  });
+  shareMenu.addEventListener('click', (e) => {
+    if (e.target.closest('a')) shareMenu.hidePopover();
+  });
+  $('copy-link').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(SHARE_URL);
+      $('copy-link').textContent = text.copied;
+    } catch {
+      prompt(text.copyLink, SHARE_URL); // clipboard blocked: let people copy it by hand
+    }
+  });
+  // The device's own share sheet, which is also the way to reach WeChat.
+  $('share-more').hidden = !navigator.share;
+  $('share-more').addEventListener('click', () => {
+    shareMenu.hidePopover();
+    navigator.share({ title: text.title, text: text.shareText, url: SHARE_URL }).catch(() => {});
+  });
 
   // ---- Help: hover or focus shows the meaning, a click or tap keeps it open ----
 
@@ -395,6 +482,9 @@
     $('announce').textContent = '';
     writeResult();
     writeTable();
+    writeLine();
+    writeNotes();
+    writeShareLinks();
   }
 
   function preferredLanguage() {
@@ -410,6 +500,7 @@
     try { localStorage.setItem('chupu-language', language); } catch { /* storage blocked */ }
   });
 
+  line = LINES[Math.floor(Math.random() * LINES.length)];
   setLanguage(preferredLanguage());
 
   // ---- Input ----

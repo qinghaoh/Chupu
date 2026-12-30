@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import './chupu.js';
 import './strings.js';
+import './history.js';
 
 const { CASTS, castOf, toss, waysOf } = globalThis.Chupu;
 
@@ -33,4 +35,12 @@ test('order of the woods does not matter', () => {
 test('both languages define the same strings', () => {
   const { en, 'zh-Hant': zh } = globalThis.ChupuStrings;
   assert.deepEqual(Object.keys(en), Object.keys(zh));
+});
+
+test('history matches the README, and each short line is quoted from its note', () => {
+  const { NOTES, LINES } = globalThis.ChupuHistory;
+  const readme = readFileSync(new URL('README.md', import.meta.url), 'utf8');
+  assert.equal(NOTES.length, readme.match(/^\* .*：「/gm).length);
+  for (const { 'zh-Hant': zh } of NOTES) assert.ok(readme.includes(`* ${zh.source}：「${zh.text}」`), zh.source);
+  for (const line of LINES) assert.ok(NOTES[line.note]['zh-Hant'].text.includes(line['zh-Hant']), line['zh-Hant']);
 });

@@ -10,6 +10,7 @@ Open `index.html` in a browser. It is plain HTML, CSS and JavaScript, with no bu
 
 * `chupu.js`: the rules
 * `strings.js`: the page text in English and Traditional Chinese
+* `history.js`: the historical notes below, with English translations
 * `app.js`: the throwing animation and input
 
 Run the tests with Node 22 or later:

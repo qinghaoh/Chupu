@@ -39,8 +39,8 @@ header {
 h1 { font-size: 2.25rem; font-weight: 400; line-height: 1.2; }
 h1:lang(zh-Hant) { font-family: var(--kai); }
 header p { color: var(--muted); }
-#language {
-  margin-left: auto;
+.tools { display: flex; gap: .5rem; margin-left: auto; }
+#language, #share {
   padding: .3rem .9rem;
   border: 1px solid var(--muted);
   border-radius: 6px;
@@ -49,7 +49,37 @@ header p { color: var(--muted); }
   font: 1rem/1.5 var(--text);
   cursor: pointer;
 }
-#language:hover { background: var(--line); }
+#language:hover, #share:hover { background: var(--line); }
+#share { padding-inline: .65rem; }
+#share svg { display: block; }
+
+#share-menu {
+  position: fixed;
+  inset: 4.5rem max(clamp(1rem, 4vw, 3rem), calc((100vw - 76rem) / 2)) auto auto;
+  margin: 0;
+  padding: .4rem;
+  border: 2px solid var(--ochre);
+  border-radius: 6px;
+  background: var(--ivory);
+  box-shadow: 0 6px 20px #0008;
+}
+#share-menu > * {
+  display: block;
+  width: 100%;
+  min-width: 11rem;
+  padding: .45rem .8rem;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--lacquer);
+  font: 1.0625rem/1.4 var(--text);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+#share-menu > [hidden] { display: none; }
+#share-menu > :hover { background: #e4d3ae; }
+#share-menu > :focus-visible { outline: 2px solid var(--lacquer); outline-offset: -2px; }
 @media (max-width: 40rem) {
   h1 { flex: 1; }
   header p { order: 1; flex-basis: 100%; }
@@ -256,7 +286,26 @@ main {
 .casts tr.hit > * { background: var(--ivory); color: var(--lacquer); }
 .casts tr.hit path { stroke: #8a6a4c; }
 
-footer { margin-top: 1.5rem; }
+/* History, kept quieter than the game */
+
+.line { color: var(--muted); }
+.line blockquote { font-size: 1.125rem; }
+.line:lang(zh-Hant) blockquote { font: 1.375rem/1.45 var(--kai); }
+.line figcaption { font-size: .9375rem; }
+.line cite { font-style: normal; }
+.line a { margin-left: .5rem; color: inherit; }
+.line a:hover { color: var(--ivory); }
+
+.history { max-width: 76rem; margin: 1.5rem auto 0; border-top: 1px solid var(--line); }
+.history summary { width: fit-content; padding: .75rem 0; color: var(--muted); cursor: pointer; }
+.history summary:hover { color: var(--ivory); }
+#notes { columns: 26rem; column-gap: 3rem; padding-top: .25rem; }
+#notes figure { break-inside: avoid; margin-bottom: 1.5rem; }
+#notes figcaption { color: var(--ochre); }
+#notes:lang(zh-Hant) blockquote { font: 1.25rem/1.6 var(--kai); }
+#notes figure:focus { outline: none; }
+
+footer { margin-top: 1rem; }
 footer a { color: var(--muted); }
 footer a:hover { color: var(--ivory); }
 
@@ -270,6 +319,7 @@ footer a:hover { color: var(--ivory); }
 }
 
 @media (min-width: 60rem) {
-  main { grid-template-columns: minmax(0, 1fr) 23rem; gap: 3rem; }
-  .stage { height: clamp(320px, calc(100vh - 13rem), 620px); margin-top: -1rem; }
+  main { grid-template: auto 1fr / minmax(0, 1fr) 23rem; gap: 1.25rem 3rem; }
+  .outcome { grid-area: 1 / 2 / 3; }
+  .stage { height: clamp(320px, calc(100vh - 17.5rem), 620px); margin-top: -1rem; }
 }
