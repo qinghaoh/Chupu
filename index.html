@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chupu</title>
+  <meta name="description" content="Throw the five woods of Chupu (樗蒲), the ancient Chinese dice game.">
+  <meta name="theme-color" content="#16312b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%236ea38d'/%3E%3Cpath d='M2 11C9 4 23 4 30 11 23 18 9 18 2 11Z' fill='%23f3ecda'/%3E%3Cpath d='M2 22C9 15 23 15 30 22 23 29 9 29 2 22Z' fill='%23171413'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="chupu.js"></script>
+  <script defer src="strings.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1 data-text="name">Chupu</h1>
+    <p data-text="tagline">Five woods, black on one side and white on the other. How they land is your cast.</p>
+    <button type="button" id="language" lang="zh-Hant">中文</button>
+  </header>
+
+  <main>
+    <section class="play" data-label="playLabel" aria-label="Throw the woods">
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="mat" id="mat"></div>
+      </div>
+
+      <div class="controls">
+        <button type="button" id="throw" data-text="throw">Throw</button>
+        <p class="hint"><span data-text="hint">Hold to shake, let go to throw.</span> <span class="keys" data-text="keys">Space or Enter works too.</span></p>
+      </div>
+    </section>
+
+    <section class="outcome" data-label="outcomeLabel" aria-label="Result and casts">
+      <div class="result" id="result" data-state="empty">
+        <p class="cast" id="cast" lang="zh-Hant" aria-hidden="true"></p>
+        <div class="reading" aria-hidden="true">
+          <p class="points"><span id="points"></span> <span class="unit" id="unit"></span></p>
+          <p class="rank" id="rank">Throw the woods to see your cast.</p>
+        </div>
+        <p class="sr-only" id="announce" role="status"></p>
+      </div>
+
+      <table class="casts">
+        <caption class="sr-only" data-text="caption">The ten casts, their points and their odds</caption>
+        <thead>
+          <tr>
+            <th scope="col" data-text="castHead">Cast</th>
+            <th scope="col" data-text="woodsHead">Woods</th>
+            <th scope="col" class="num" data-text="pointsHead">Points</th>
+            <th scope="col" class="num" data-text="oddsHead">Odds</th>
+          </tr>
+        </thead>
+        <tbody id="royal"><tr><th scope="rowgroup" colspan="4" class="group" data-text="royalGroup">Royal casts</th></tr></tbody>
+        <tbody id="common"><tr><th scope="rowgroup" colspan="4" class="group" data-text="commonGroup">Common casts</th></tr></tbody>
+      </table>
+      <p class="note" data-text="note"></p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://github.com/qinghaoh/Chupu" data-text="source">Source and historical notes on GitHub</a>
+  </footer>
+</body>
+</html>

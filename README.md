@@ -2,6 +2,28 @@
 
 [Chupu (樗蒲)](https://zh.wikipedia.org/wiki/%E6%A8%97%E8%92%B2)
 
+**Play it in the browser: <https://qinghaoh.github.io/Chupu/>**
+
+## Running locally
+
+Open `index.html` in a browser. It is plain HTML, CSS and JavaScript, with no build step, server or dependencies.
+
+* `chupu.js`: the rules
+* `strings.js`: the page text in English and Traditional Chinese
+* `app.js`: the throwing animation and input
+
+Run the tests with Node 22 or later:
+
+```
+node --test test_chupu.mjs
+```
+
+## Deploying to GitHub Pages
+
+In the repository on GitHub, open **Settings → Pages**, choose **Deploy from a branch**, and select `main` and `/ (root)`. This is needed once; after that every push to `main` updates the site.
+
+## Historical notes
+
 * 漢·馬融《樗蒲賦》：「杯為上將，木為君副，齒為號令，馬為冀距，籌為策動，矢法卒數。」
 * 《晉書·后妃傳上·胡貴嬪》：「武帝喜胡貴嬪。帝嘗與之樗蒱，爭道，遂傷上指。帝怒曰：『此固將種也！』芳對曰：『北伐公孫，西距諸葛，非將種而何？』帝甚有慚色。」
 * 《晉書·陶侃傳》：「諸參佐或以談戲廢事者，乃命取其酒器，樗蒲之具，悉投之於江，吏將則加鞭撲，曰：『樗蒲者，牧豬奴戲耳。老莊浮華，非先王之法言，不可行也。君子當正其衣冠，攝其威儀，何有亂頭養望自謂宏達邪。』」
