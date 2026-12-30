@@ -61,8 +61,9 @@
   let size = { length: 0, width: 0, thickness: 0, w: 0, h: 0 };
 
   function measure() {
-    const w = mat.offsetWidth;
-    const h = mat.offsetHeight;
+    // Inside the border
+    const w = mat.clientWidth;
+    const h = mat.clientHeight;
     const length = Math.min(190, Math.max(104, w * 0.32));
     const width = length * 0.32;
     size = { w, h, length, width, thickness: width * 0.34 };
@@ -109,8 +110,8 @@
       for (let tries = 0; tries < 80 && spots.length < 5; tries++) {
         const yaw = between(-50, 50);
         const a = Math.abs(yaw) * Math.PI / 180;
-        const maxX = w / 2 - 18 - Math.cos(a) * length / 2;
-        const maxY = h / 2 - 18 - Math.max(Math.sin(a) * length / 2, width / 2);
+        const maxX = w / 2 - 10 - Math.cos(a) * length / 2;
+        const maxY = h / 2 - 10 - Math.max(Math.sin(a) * length / 2, width / 2);
         const spot = { x: between(-maxX, maxX) * 0.9, y: between(-maxY, maxY), yaw };
         const line = outline(spot);
         if (!outlines.some((other) => overlaps(line, other))) {
@@ -295,7 +296,7 @@
       const black = face === '玄' || face === '牛';
       const marked = face === '牛' || face === '雉';
       const dot = marked ? `<circle cx="100" cy="32" r="11" fill="${black ? IVORY : LACQUER}"/>` : '';
-      return `<g transform="translate(${i * 212 + 6} 6)"><path d="${ALMOND}" fill="${black ? LACQUER : IVORY}" stroke="#a9c0b6" stroke-width="7"/>${dot}</g>`;
+      return `<g transform="translate(${i * 212 + 6} 6)"><path d="${ALMOND}" fill="${black ? LACQUER : IVORY}" stroke="#d3b08c" stroke-width="7"/>${dot}</g>`;
     });
     return `<svg viewBox="0 0 1060 76" role="img" aria-label="${text.pattern(pattern)}">${woodsInPattern.join('')}</svg>`;
   }
@@ -316,6 +317,67 @@
     }
   }
 
+  // ---- Help: hover or focus shows the meaning, a click or tap keeps it open ----
+
+  const tip = $('tip');
+  let helpButton = null; // the ? whose meaning is showing
+  let helpPinned = false;
+  let helpTimer = 0;
+
+  function showHelp(target, pinned) {
+    clearTimeout(helpTimer);
+    helpButton = target;
+    helpPinned = pinned;
+    tip.textContent = text[target.dataset.help];
+    tip.showPopover();
+    const at = target.getBoundingClientRect();
+    const left = at.left + at.width / 2 - tip.offsetWidth / 2;
+    const room = document.documentElement.clientWidth - tip.offsetWidth - 8;
+    const above = at.top - 8 - tip.offsetHeight;
+    const below = at.bottom + 8;
+    // In the table head, open upwards: the next ? is right below.
+    const up = below + tip.offsetHeight > innerHeight - 8 || (target.closest('thead') && above >= 8);
+    tip.style.left = `${Math.max(8, Math.min(left, room))}px`;
+    tip.style.top = `${up ? Math.max(8, above) : below}px`;
+  }
+
+  function hideHelp() {
+    clearTimeout(helpTimer);
+    if (!helpButton) return;
+    helpButton = null;
+    helpPinned = false;
+    tip.hidePopover();
+  }
+
+  // A short delay lets the pointer travel from the ? onto the text.
+  function hideHelpSoon() {
+    clearTimeout(helpTimer);
+    if (!helpPinned) helpTimer = setTimeout(hideHelp, 200);
+  }
+
+  for (const target of document.querySelectorAll('.help')) {
+    target.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse' && !(helpPinned && helpButton === target)) showHelp(target, false);
+    });
+    target.addEventListener('pointerleave', hideHelpSoon);
+    target.addEventListener('focus', () => {
+      if (target.matches(':focus-visible')) showHelp(target, false);
+    });
+    target.addEventListener('blur', hideHelpSoon);
+    target.addEventListener('click', () => {
+      if (helpPinned && helpButton === target) hideHelp();
+      else showHelp(target, true);
+    });
+  }
+  tip.addEventListener('pointerenter', () => clearTimeout(helpTimer));
+  tip.addEventListener('pointerleave', hideHelpSoon);
+  addEventListener('pointerdown', (e) => {
+    if (!tip.contains(e.target) && !e.target.closest?.('.help')) hideHelp();
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') hideHelp(); });
+  addEventListener('scroll', hideHelp, { passive: true });
+  addEventListener('resize', hideHelp);
+
   // ---- Language ----
 
   function setLanguage(next) {
@@ -325,6 +387,8 @@
     document.title = text.title;
     for (const el of document.querySelectorAll('[data-text]')) el.textContent = text[el.dataset.text];
     for (const el of document.querySelectorAll('[data-label]')) el.setAttribute('aria-label', text[el.dataset.label]);
+    for (const el of document.querySelectorAll('.help')) el.setAttribute('aria-label', text[el.dataset.help]);
+    hideHelp();
     const other = language === 'en' ? 'zh-Hant' : 'en';
     $('language').lang = other;
     $('language').textContent = STRINGS[other].languageName;
@@ -370,7 +434,7 @@
 
   const isThrowKey = (e) =>
     (e.key === ' ' || e.key === 'Enter') && !e.ctrlKey && !e.metaKey && !e.altKey &&
-    !e.target.closest?.('a, #language');
+    !e.target.closest?.('a, button:not(#throw)');
 
   addEventListener('keydown', (e) => {
     if (!isThrowKey(e)) return;
@@ -396,6 +460,6 @@
   }
 
   new ResizeObserver(() => {
-    if (mat.offsetWidth !== size.w || mat.offsetHeight !== size.h) layOut();
+    if (mat.clientWidth !== size.w || mat.clientHeight !== size.h) layOut();
   }).observe(mat);
 })();
