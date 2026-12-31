@@ -8,10 +8,13 @@
 
 Open `index.html` in a browser. It is plain HTML, CSS and JavaScript, with no build step, server or dependencies.
 
-* `chupu.js`: the rules
+* `chupu.js`: the rules of the throw (擲采)
+* `board.js`: the rules of the board (行棋) and the computer player
 * `strings.js`: the page text in English and Traditional Chinese
 * `history.js`: the historical notes below, with English translations
-* `app.js`: the throwing animation and input
+* `woods.js`: the throwing animation and input
+* `board-view.js`: the board and its turns
+* `app.js`: the page around them
 
 Run the tests with Node 22 or later:
 

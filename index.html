@@ -17,14 +17,21 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238c2f1f'/%3E%3Cpath d='M2 11C9 4 23 4 30 11 23 18 9 18 2 11Z' fill='%23f3ecda'/%3E%3Cpath d='M2 22C9 15 23 15 30 22 23 29 9 29 2 22Z' fill='%23171413'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
   <script defer src="chupu.js"></script>
+  <script defer src="board.js"></script>
   <script defer src="strings.js"></script>
   <script defer src="history.js"></script>
+  <script defer src="woods.js"></script>
+  <script defer src="board-view.js"></script>
   <script defer src="app.js"></script>
 </head>
-<body>
+<body data-mode="toss">
   <header>
     <h1 data-text="name">Chupu</h1>
-    <p data-text="tagline">Five woods, black on one side and white on the other. How they land is your cast.</p>
+    <nav class="tabs" data-label="tabsLabel" aria-label="Parts of the game">
+      <a href="#toss" data-text="tossTab">Throw</a>
+      <a href="#board" data-text="boardTab">Board game</a>
+    </nav>
+    <p id="tagline">Five woods, black on one side and white on the other. How they land is your cast.</p>
     <div class="tools">
       <button type="button" id="share" popovertarget="share-menu" data-label="share" aria-label="Share">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="5.2" r="2.6"/><circle cx="18" cy="18.8" r="2.6"/></svg>
@@ -42,7 +49,34 @@
       <div class="controls">
         <button type="button" id="throw" data-text="throw">Throw</button>
         <p class="hint"><span data-text="hint">Hold to shake, let go to throw.</span> <span class="keys" data-text="keys">Space or Enter works too.</span></p>
+        <p class="status" id="status" role="status"></p>
       </div>
+    </section>
+
+    <section class="board-view" data-label="boardTab" aria-label="Board game">
+      <div class="board-frame" id="board-frame">
+        <svg id="board-svg" lang="zh-Hant" role="group" aria-describedby="board-text"></svg>
+      </div>
+      <p class="sr-only" id="board-text"></p>
+      <div class="setup">
+        <label><span data-text="opponentLabel">Opponent</span>
+          <select id="opponent">
+            <option value="computer" data-text="opponentComputer">Computer</option>
+            <option value="person" data-text="opponentPerson">Second player</option>
+          </select>
+        </label>
+        <label><span data-text="horsesLabel">Horses each</span>
+          <select id="horses">
+            <option value="2" data-text="horsesTwo">2 (short)</option>
+            <option value="4" data-text="horsesFour">4 (full)</option>
+          </select>
+        </label>
+        <button type="button" id="new-game" data-text="newGame">New game</button>
+      </div>
+      <details class="rules">
+        <summary data-text="rulesTitle">How to play</summary>
+        <ul id="rules"></ul>
+      </details>
     </section>
 
     <section class="outcome" data-label="outcomeLabel" aria-label="Result and casts">
